@@ -554,11 +554,17 @@ td {
 }
 /* galerie má pevný poměr stran 3 : 2 — fotky na výšku i na šířku se do ní
    oříznou stejně, takže okno nemění velikost podle toho, jaká fotka je vidět */
-.galerie {
+/* levý sloupec: galerie a pod ní minigolf, aby vedle dlouhých údajů nezůstalo prázdné místo */
+.areal-levy {
     flex: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    min-width: 0;
+}
+.galerie {
     position: relative;
     aspect-ratio: 3 / 2;
-    align-self: flex-start;
     overflow: hidden;
     border-radius: 16px;
     border: 1px solid #2a2d33;
@@ -632,15 +638,14 @@ td {
     margin-bottom: 4px;
 }
 
-/* minigolf a pronájem areálu (pod fotkami a údaji) */
+/* minigolf a pronájem areálu (v levém sloupci pod fotkami) */
 .minigolf {
     display: flex;
     align-items: center;
-    gap: 30px;
-    margin-top: 30px;
+    gap: 24px;
 }
 .minigolf-logo {
-    flex: 0 0 220px;
+    flex: 0 0 170px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -650,14 +655,14 @@ td {
 }
 .minigolf-logo img {
     max-width: 100%;
-    max-height: 140px;
+    max-height: 120px;
     object-fit: contain;
 }
 .minigolf-text {
     flex: 1;
 }
 .minigolf h3 {
-    font-size: 36px;
+    font-size: 32px;
     margin: 0 0 10px 0;
 }
 .minigolf .areal-text {
@@ -1256,9 +1261,15 @@ a.clanek {
         grid-template-columns: repeat(2, 1fr);
     }
     .galerie {
-        align-self: stretch;
         aspect-ratio: auto;
         height: 380px;
+    }
+    /* na užší obrazovce půjde minigolf až pod údaje o areálu */
+    .areal-levy {
+        display: contents;
+    }
+    .minigolf {
+        order: 3;
     }
 }
 

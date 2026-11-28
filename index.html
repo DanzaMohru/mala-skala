@@ -182,6 +182,9 @@ layout: zaklad
 
             <div class="areal-vnitrek">
 
+                <!-- LEVÝ SLOUPEC: galerie a pod ní minigolf -->
+                <div class="areal-levy">
+
                 <!-- GALERIE SE ŠIPKAMI -->
                 <div class="galerie">
                     <img class="fotka" src="{{ '/hriste.jpg' | relative_url }}" alt="Fotbalové hřiště SK Malá Skála">
@@ -192,6 +195,33 @@ layout: zaklad
                     <button class="sipka sipka-vlevo" onclick="posun(-1)" aria-label="Předchozí fotka">‹</button>
                     <button class="sipka sipka-vpravo" onclick="posun(1)" aria-label="Další fotka">›</button>
                     <p class="popisek" id="popisek">Fotbalové hřiště SK Malá Skála • 1 / 5</p>
+                </div>
+
+{%- assign mg = klub.minigolf %}
+{%- if mg and mg.text and mg.text != "" %}
+                <!-- MINIGOLF A PRONÁJEM: upravuje se v administraci (Klub a kontakty) -->
+                <div class="panel minigolf">
+{%- if mg.logo and mg.logo != "" %}
+                    <div class="minigolf-logo"><img src="{{ mg.logo | relative_url }}" alt="{{ mg.nazev | escape }}" loading="lazy"></div>
+{%- endif %}
+                    <div class="minigolf-text">
+                        <h3>{{ mg.nazev }}</h3>
+                        <p class="areal-text">{{ mg.text }}</p>
+{%- if mg.oteviraci_doba and mg.oteviraci_doba != "" %}
+                        <div class="udaj"><span>Otevírací doba</span><strong>{{ mg.oteviraci_doba | newline_to_br }}</strong></div>
+{%- endif %}
+{%- if mg.ceny and mg.ceny != "" %}
+                        <div class="udaj"><span>Ceny</span><strong>{{ mg.ceny | newline_to_br }}</strong></div>
+{%- endif %}
+{%- if mg.odkaz and mg.odkaz != "" %}
+                        <div class="tlacitka">
+                            <a class="tlacitko" href="{{ mg.odkaz }}" target="_blank" rel="noopener">{% if mg.odkaz_text and mg.odkaz_text != "" %}{{ mg.odkaz_text }}{% else %}Web minigolfu{% endif %}</a>
+                        </div>
+{%- endif %}
+                    </div>
+                </div>
+{%- endif %}
+
                 </div>
 
                 <!-- INFORMACE -->
@@ -212,30 +242,6 @@ layout: zaklad
 
             </div>
 
-{%- assign mg = klub.minigolf %}
-{%- if mg and mg.text and mg.text != "" %}
-            <!-- MINIGOLF A PRONÁJEM: upravuje se v administraci (Klub a kontakty) -->
-            <div class="panel minigolf">
-{%- if mg.logo and mg.logo != "" %}
-                <div class="minigolf-logo"><img src="{{ mg.logo | relative_url }}" alt="{{ mg.nazev | escape }}" loading="lazy"></div>
-{%- endif %}
-                <div class="minigolf-text">
-                    <h3>{{ mg.nazev }}</h3>
-                    <p class="areal-text">{{ mg.text }}</p>
-{%- if mg.oteviraci_doba and mg.oteviraci_doba != "" %}
-                    <div class="udaj"><span>Otevírací doba</span><strong>{{ mg.oteviraci_doba | newline_to_br }}</strong></div>
-{%- endif %}
-{%- if mg.ceny and mg.ceny != "" %}
-                    <div class="udaj"><span>Ceny</span><strong>{{ mg.ceny | newline_to_br }}</strong></div>
-{%- endif %}
-{%- if mg.odkaz and mg.odkaz != "" %}
-                    <div class="tlacitka">
-                        <a class="tlacitko" href="{{ mg.odkaz }}" target="_blank" rel="noopener">{% if mg.odkaz_text and mg.odkaz_text != "" %}{{ mg.odkaz_text }}{% else %}Web minigolfu{% endif %}</a>
-                    </div>
-{%- endif %}
-                </div>
-            </div>
-{%- endif %}
         </div>
     </section>
 
