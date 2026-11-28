@@ -552,17 +552,27 @@ td {
     display: flex;
     gap: 30px;
 }
+/* galerie má pevný poměr stran 3 : 2 — fotky na výšku i na šířku se do ní
+   oříznou stejně, takže okno nemění velikost podle toho, jaká fotka je vidět */
 .galerie {
     flex: 3;
     position: relative;
-    min-height: 440px;
+    aspect-ratio: 3 / 2;
+    align-self: flex-start;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid #2a2d33;
 }
 .fotka {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 16px;
-    border: 1px solid #2a2d33;
+}
+/* letecká fotka je na výšku — ukážeme hlavně hřiště v její horní části */
+.fotka-letecka {
+    object-position: center 30%;
 }
 .fotka.skryty {
     display: none;
@@ -1246,7 +1256,8 @@ a.clanek {
         grid-template-columns: repeat(2, 1fr);
     }
     .galerie {
-        min-height: 0;
+        align-self: stretch;
+        aspect-ratio: auto;
         height: 380px;
     }
 }
