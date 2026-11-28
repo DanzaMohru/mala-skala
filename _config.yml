@@ -27,3 +27,4 @@ defaults:
 # soubory, které na web nepatří
 exclude:
   - README.md
+  - POZNAMKY.md
