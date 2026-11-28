@@ -1,22 +1,34 @@
 {
   "partneri": [
     {
+      "nazev": "Maloskalský pivovar",
+      "logo": "/partneri/maloskalsky-pivovar.webp",
+      "odkaz": "https://www.maloskalsky-pivovar.cz/cs",
+      "tmave_pozadi": false
+    },
+    {
+      "nazev": "BB-KOVO dílna s.r.o.",
+      "logo": "/partneri/bb-kovo.webp",
+      "odkaz": "https://www.bb-kovo.cz/cs",
+      "tmave_pozadi": false
+    },
+    {
       "nazev": "Rally component s.r.o.",
       "logo": "/partneri/rally-component.webp",
       "odkaz": "https://www.rallycomponent.cz/",
       "tmave_pozadi": false
     },
     {
-      "nazev": "BB-KOVO dílna s.r.o.",
-      "logo": "/partneri/bb-kovo.webp",
-      "odkaz": "https://bbkovo.cz/",
+      "nazev": "Obec Malá Skála",
+      "logo": "/partneri/obec-mala-skala.webp",
+      "odkaz": "https://www.mala-skala.cz/",
       "tmave_pozadi": false
     },
     {
       "nazev": "Benátská! s Impulsem",
       "logo": "/partneri/benatska.webp",
       "odkaz": "https://www.benatska.cz/",
-      "tmave_pozadi": true
+      "tmave_pozadi": false
     },
     {
       "nazev": "KV Final",
@@ -25,21 +37,9 @@
       "tmave_pozadi": false
     },
     {
-      "nazev": "Maloskalský pivovar",
-      "logo": "/partneri/maloskalsky-pivovar.webp",
-      "odkaz": "https://www.maloskalsky-pivovar.cz/cs",
-      "tmave_pozadi": false
-    },
-    {
       "nazev": "Maloskalský minigolf",
       "logo": "/partneri/maloskalsky-minigolf.webp",
       "odkaz": "https://maloskalskyminigolf.cz/",
-      "tmave_pozadi": false
-    },
-    {
-      "nazev": "Obec Malá Skála",
-      "logo": "/partneri/obec-mala-skala.webp",
-      "odkaz": "https://www.mala-skala.cz/",
       "tmave_pozadi": false
     },
     {
