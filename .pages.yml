@@ -297,7 +297,7 @@ content:
         label: Odkud je
         type: string
       - name: od_roku
-        label: Ve Skale od
+        label: Na Skale od
         type: string
         description: "Rok, od kdy hraje za Skalu."
       - name: odchovanec

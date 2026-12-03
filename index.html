@@ -196,7 +196,7 @@ layout: zaklad
 {%- if h.rocnik %}<div><dt>Ročník</dt><dd>{{ h.rocnik }}</dd></div>{% endif %}
 {%- if h.noha and h.noha != "" %}{% for n in nohy %}{% assign nn = n | split: ":" %}{% if nn[0] == h.noha %}<div><dt>Silnější noha</dt><dd>{{ nn[1] }}</dd></div>{% endif %}{% endfor %}{% endif %}
 {%- if h.odkud and h.odkud != "" %}<div><dt>Odkud</dt><dd>{{ h.odkud | escape }}</dd></div>{% endif %}
-{%- if h.od_roku and h.od_roku != "" %}<div><dt>Ve Skale od</dt><dd>{{ h.od_roku | escape }}</dd></div>{% endif %}
+{%- if h.od_roku and h.od_roku != "" %}<div><dt>Na Skale od</dt><dd>{{ h.od_roku | escape }}</dd></div>{% endif %}
 {%- if h.povolani and h.povolani != "" %}<div class="siroky"><dt>Čím se živí</dt><dd>{{ h.povolani | escape }}</dd></div>{% endif %}
 {%- if h.predchozi_kluby and h.predchozi_kluby != "" %}<div class="siroky"><dt>Předchozí kluby</dt><dd>{{ h.predchozi_kluby | escape }}</dd></div>{% endif %}
                             </dl>
