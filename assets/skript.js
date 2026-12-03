@@ -435,3 +435,74 @@ if (oknoHrac) {
         }
     });
 }
+
+
+// ---------------------------------------------------------------------
+//  FOTOGALERIE
+//  Album je na stránce schované v <template id="album-…">, skript ho
+//  zkopíruje do okna. Kliknutí na fotku ji zvětší, šipky přepínají fotky.
+// ---------------------------------------------------------------------
+var fotkyAlba = [];
+var aktualniFotka = 0;
+
+function otevriAlbum(id) {
+    var okno = document.getElementById("okno-album");
+    var sablona = document.getElementById("album-" + id);
+    if (!okno || !sablona) {
+        return;
+    }
+    var obsah = document.getElementById("okno-album-obsah");
+    obsah.innerHTML = "";
+    obsah.appendChild(sablona.content.cloneNode(true));
+    fotkyAlba = obsah.querySelectorAll(".album-nahled img");
+    okno.showModal();
+    okno.scrollTop = 0;
+}
+
+function ukazFotku(cislo) {
+    if (fotkyAlba.length === 0) {
+        return;
+    }
+    // dokola: za poslední fotkou je zase první
+    aktualniFotka = (cislo + fotkyAlba.length) % fotkyAlba.length;
+    var velka = document.getElementById("foto-velka");
+    velka.src = fotkyAlba[aktualniFotka].src;
+    velka.alt = fotkyAlba[aktualniFotka].alt;
+    document.getElementById("foto-popisek").innerText = (aktualniFotka + 1) + " / " + fotkyAlba.length;
+    var okno = document.getElementById("okno-foto");
+    if (!okno.open) {
+        okno.showModal();
+    }
+}
+
+function dalsiFotka(smer) {
+    ukazFotku(aktualniFotka + smer);
+}
+
+var oknoAlbum = document.getElementById("okno-album");
+var oknoFoto = document.getElementById("okno-foto");
+if (oknoAlbum) {
+    // kliknutí vedle okna ho zavře
+    oknoAlbum.addEventListener("click", function (udalost) {
+        if (udalost.target === oknoAlbum) {
+            oknoAlbum.close();
+        }
+    });
+}
+if (oknoFoto) {
+    // kliknutí do černé plochy kolem fotky zvětšení zavře
+    oknoFoto.addEventListener("click", function (udalost) {
+        if (udalost.target === oknoFoto) {
+            oknoFoto.close();
+        }
+    });
+    // šipky na klávesnici
+    oknoFoto.addEventListener("keydown", function (udalost) {
+        if (udalost.key === "ArrowLeft") {
+            dalsiFotka(-1);
+        }
+        if (udalost.key === "ArrowRight") {
+            dalsiFotka(1);
+        }
+    });
+}

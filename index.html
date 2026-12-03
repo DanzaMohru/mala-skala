@@ -233,6 +233,60 @@ layout: zaklad
         </div>
     </section>
 
+    <!-- FOTOGALERIE: alba ze sekce Fotogalerie v administraci, nejnovější první.
+         Po kliknutí se album otevře v okně, po kliknutí na fotku se zvětší. -->
+{%- assign alba = site.galerie | sort: "datum" | reverse %}
+{%- if alba.size > 0 %}
+    <section id="fotogalerie" class="sekce">
+        <div class="obsah">
+            <p class="nadtitulek">Fotky ze zápasů a z dění kolem Skaly</p>
+            <h2>Foto<span class="cervena">galerie</span></h2>
+            <div class="alba">
+{%- for a in alba %}
+{%- assign id = a.path | split: "/" | last | remove: ".md" %}
+{%- assign pocet = a.fotky.size | default: 0 %}
+{%- if pocet > 0 %}
+                <div class="album">
+                    <div class="album-obal"><img src="{{ a.fotky[0] | relative_url }}" alt="{{ a.nazev | escape }}" loading="lazy"><span class="album-pocet">{{ pocet }} {% if pocet == 1 %}fotka{% elsif pocet < 5 %}fotky{% else %}fotek{% endif %}</span></div>
+                    <p class="album-datum">{{ a.datum | date: "%-d. %-m. %Y" }}</p>
+                    <h3><button type="button" class="album-otevrit" onclick="otevriAlbum('{{ id }}')" aria-haspopup="dialog">{{ a.nazev }}</button></h3>
+                </div>
+                <template id="album-{{ id }}">
+                    <p class="nadtitulek">{{ a.datum | date: "%-d. %-m. %Y" }}{% if a.autor and a.autor != "" %} • Foto: {{ a.autor | escape }}{% endif %}</p>
+                    <h3>{{ a.nazev }}</h3>
+{%- if a.popis and a.popis != "" %}
+                    <p class="album-popis">{{ a.popis | escape }}</p>
+{%- endif %}
+                    <div class="album-mrizka">
+{%- for f in a.fotky %}
+                        <button type="button" class="album-nahled" onclick="ukazFotku({{ forloop.index0 }})"><img src="{{ f | relative_url }}" alt="{{ a.nazev | escape }}, fotka {{ forloop.index }}" loading="lazy"></button>
+{%- endfor %}
+                    </div>
+                </template>
+{%- endif %}
+{%- endfor %}
+            </div>
+
+            <!-- okno s albem -->
+            <dialog id="okno-album" class="okno okno-album" aria-label="Album fotek">
+                <div class="okno-obsah">
+                    <button type="button" class="zavrit" onclick="document.getElementById('okno-album').close()" aria-label="Zavřít">✕</button>
+                    <div id="okno-album-obsah"></div>
+                </div>
+            </dialog>
+
+            <!-- zvětšená fotka (šipky přepínají, Esc zavře) -->
+            <dialog id="okno-foto" class="okno-foto" aria-label="Fotka">
+                <img id="foto-velka" src="" alt="">
+                <button type="button" class="foto-sipka foto-zpet" onclick="dalsiFotka(-1)" aria-label="Předchozí fotka">‹</button>
+                <button type="button" class="foto-sipka foto-dal" onclick="dalsiFotka(1)" aria-label="Další fotka">›</button>
+                <p id="foto-popisek" class="foto-popisek"></p>
+                <button type="button" class="zavrit" onclick="document.getElementById('okno-foto').close()" aria-label="Zavřít">✕</button>
+            </dialog>
+        </div>
+    </section>
+{%- endif %}
+
     <!-- AREÁL -->
     <section id="areal" class="sekce">
         <div class="obsah">

@@ -13,6 +13,7 @@ Správce obsahu se přihlásí na **app.pagescms.org** (odkazem z pozvánky v e-
 - **Tabulka 7. ligy**: pořadí a čísla podle fotbal.cz.
 - **Hráči**: každý hráč má vlastní položku (jméno, číslo, post, fotka a odpovědi z dotazníku). Nového hráče přidáš tlačítkem pro přidání, odcházejícího smažeš. Na webu se po kliknutí na kartu hráče otevře jeho profil. Fotku nahraj do Fotek hráčů, ideálně na výšku.
 - **Statistiky hráčů**: zápasy, minuty, góly a karty v jednom seznamu, hráč se vybírá ze složky Hráči. Nového hráče nejdřív přidej v Hráčích, pak ho tu vyber. Když hráče přejmenuješ, vyber ho tu znovu.
+- **Fotogalerie**: jedno album = jedna položka (zápas, akce). Vyplň název a datum a vyber nebo nahraj fotky, klidně víc najednou. První fotka je obálka alba. Fotky před nahráním zmenši na delší stranu kolem 2000 px, jinak se galerie načítá pomalu. Sekce i odkaz v menu se ukážou, jakmile existuje aspoň jedno album.
 - **Klub a kontakty**: realizační tým, telefony a e-maily, odkazy, vstupné, údaje o areálu pro diváky (cesta vlakem a autobusem, klubovna…) a blok minigolfu. Vstupné a čas otevření klubovny se ukazují i pod kartou příštího domácího zápasu.
 - **Partneři a sponzoři**: loga v pruhu nad patičkou na každé stránce. Nové logo nahraj v Médiích do Loga partnerů, u světlého loga zaškrtni Tmavé pozadí.
 
@@ -37,6 +38,8 @@ Po uložení se web sám přestaví a změna je vidět asi do dvou minut.
 | `assets/` | styly (`styl.css`), skript (`skript.js`) a písma (`fonts/`, uložená u webu, nestahují se od Googlu) |
 | `fotky/` | fotky nahrané v administraci |
 | `fotky-hracu/` | fotky hráčů do profilů |
+| `_galerie/` | alba fotogalerie, jeden soubor = jedno album |
+| `galerie/` | fotky nahrané do fotogalerie |
 | `znaky/` | znaky klubů |
 | `partneri/` | loga partnerů a sponzorů |
 | `.pages.yml` | nastavení formulářů v administraci |

@@ -1763,3 +1763,207 @@ html:has(.okno[open]) {
         font-size: 20px;
     }
 }
+
+
+/* FOTOGALERIE */
+.alba {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 28px;
+}
+.album {
+    position: relative;
+    cursor: pointer;
+}
+.album-obal {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #2a2d33;
+    background-color: #1b1d22;
+}
+.album-obal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+.album:hover .album-obal img {
+    transform: scale(1.04);
+}
+.album:hover .album-obal {
+    border-color: #dd221d;
+}
+.album-pocet {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.7);
+    font-size: 12px;
+    font-weight: bold;
+}
+.album-datum {
+    margin: 12px 0 2px 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #a0a4ab;
+}
+.album h3 {
+    margin: 0;
+    font-size: 26px;
+}
+/* název je tlačítko, jeho neviditelný přesah pokryje celé album */
+.album-otevrit {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.album-otevrit::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+.album-otevrit:focus-visible {
+    outline: none;
+}
+.album-otevrit:focus-visible::after {
+    outline: 2px solid #dd221d;
+    outline-offset: 4px;
+    border-radius: 14px;
+}
+.okno-album h3 {
+    margin: 6px 0 8px 0;
+    padding-right: 48px;
+}
+.album-popis {
+    margin: 0 0 8px 0;
+    color: #c9ccd1;
+}
+.album-mrizka {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+}
+.album-nahled {
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #1b1d22;
+    cursor: zoom-in;
+}
+.album-nahled img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.album-nahled:hover img,
+.album-nahled:focus-visible img {
+    opacity: 0.8;
+}
+.okno-foto {
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background-color: rgba(0, 0, 0, 0.94);
+    color: white;
+}
+.okno-foto::backdrop {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+.okno-foto[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.okno-foto img {
+    max-width: calc(100vw - 140px);
+    max-height: calc(100vh - 90px);
+    object-fit: contain;
+}
+.foto-sipka {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background-color: #2a2d33;
+    color: white;
+    font-size: 34px;
+    line-height: 1;
+    cursor: pointer;
+}
+.foto-sipka:hover {
+    background-color: #dd221d;
+}
+.foto-zpet {
+    left: 16px;
+}
+.foto-dal {
+    right: 16px;
+}
+.foto-popisek {
+    position: absolute;
+    bottom: 14px;
+    left: 0;
+    right: 0;
+    margin: 0;
+    text-align: center;
+    font-size: 13px;
+    color: #a0a4ab;
+}
+
+@media (max-width: 900px) {
+    .alba {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .album-mrizka {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .alba {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+    .album-mrizka {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+    .okno-foto img {
+        max-width: 100vw;
+        max-height: calc(100vh - 140px);
+    }
+    .foto-sipka {
+        top: auto;
+        bottom: 44px;
+        transform: none;
+    }
+    .foto-zpet {
+        left: calc(50% - 64px);
+    }
+    .foto-dal {
+        right: calc(50% - 64px);
+    }
+}

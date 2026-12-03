@@ -21,6 +21,9 @@ kramdown:
 collections:
   hraci:
     output: false
+  # fotogalerie: jeden soubor = jedno album (složka _galerie, v administraci Fotogalerie)
+  galerie:
+    output: false
 
 # všechny články používají šablonu _layouts/clanek.html
 defaults:

@@ -20,6 +20,7 @@ Na konci práce řekni „aktualizuj poznámky“ a Claude sem zapíše, co se u
 - Na webu jsou čtyři články (reporty Lučany, Harrachov, Hodkovice a zimní MOL Cup).
 - **Hráči** (od 3. 12. 2026): složka `_hraci/`, jeden soubor na hráče, v administraci sekce Hráči (přidat, upravit, smazat). 31 hráčů: 26 z původní soupisky a 5 z dotazníku navíc (Hrstka, Mašek, Novák, Porš, Salaba). Odpovědi z dotazníku (Google Formulář, listopad 2026) jsou přenesené a lehce učesané (překlepy, bez zkratek FK/TJ). Dotazník nevyplnili Konečný, Pařík a Hapiak.
 - **Profil hráče v okně**: kliknutí na kartu v soupisce otevře okno s místem pro fotku (zatím číslo dresu), statistikami, údaji a odpověďmi. Obsah je v `<template>` za každou kartou v `index.html`, otevírá ho `otevriHrace()` ve `skript.js`.
+- **Fotogalerie** (od 3. 12. 2026): sekce `#fotogalerie` mezi Týmem a Areálem a odkaz v menu (ukážou se, jen když existuje album). Alba jsou v `_galerie/`, fotky v `galerie/`, v administraci sekce Fotogalerie (pole obrázků s výběrem více fotek). Album se otevře v okně, fotka se zvětší, šipky a klávesy ← → přepínají. Ukázkové album Podzim 2026 je ze tří fotek z `fotky/`.
 - **Statistiky hráčů** jsou v `_data/statistiky.json` (dřív `soupiska.json`), každý řádek odkazuje na hráče jménem (pole typu reference v Pages CMS).
 - Písma jsou uložená přímo u webu, nestahují se od Googlu.
 

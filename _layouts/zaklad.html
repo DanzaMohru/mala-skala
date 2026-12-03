@@ -59,6 +59,9 @@
                 <a href="{{ '/#aktuality' | relative_url }}">Aktuality</a>
                 <a href="{{ '/#tabulka' | relative_url }}">Zápasy / Tabulka</a>
                 <a href="{{ '/#tym' | relative_url }}">Tým</a>
+{%- if site.galerie.size > 0 %}
+                <a href="{{ '/#fotogalerie' | relative_url }}">Fotogalerie</a>
+{%- endif %}
                 <a href="{{ '/#areal' | relative_url }}">Areál</a>
                 <a href="{{ '/#kontakt' | relative_url }}">Kontakt</a>
             </nav>

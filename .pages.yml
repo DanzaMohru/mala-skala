@@ -23,6 +23,12 @@ media:
     output: /fotky-hracu
     categories: [image]
     rename: safe
+  - name: galerie
+    label: Fotogalerie
+    input: galerie
+    output: /galerie
+    categories: [image]
+    rename: safe
   - name: partneri
     label: Loga partnerů
     input: partneri
@@ -369,6 +375,48 @@ content:
           - name: cervene
             label: Červené karty
             type: number
+
+  # ------------------------------------------------------------------
+  - name: fotogalerie
+    label: Fotogalerie
+    type: collection
+    path: _galerie
+    filename: "{year}-{month}-{day}-{primary}.md"
+    description: "Jedno album = jedna položka (zápas, akce). Na webu se nejnovější album ukáže první, jeho první fotka je obálka. Fotky před nahráním zmenši na delší stranu kolem 2000 px, ať se galerie rychle načítá."
+    view:
+      fields: [nazev, datum]
+      primary: nazev
+      sort: [datum, nazev]
+      default:
+        sort: datum
+        order: desc
+    fields:
+      - name: nazev
+        label: Název alba
+        type: string
+        required: true
+        description: "Např. Skala – Harrachov 2:1 nebo Media day 2027."
+      - name: datum
+        label: Datum
+        type: date
+        required: true
+      - name: autor
+        label: Autor fotek
+        type: string
+        description: "Nepovinné. Ukáže se v albu jako Foto: …"
+      - name: popis
+        label: Popis
+        type: string
+        description: "Nepovinné. Jedna věta pod názvem alba."
+      - name: fotky
+        label: Fotky
+        type: image
+        required: true
+        description: "Vyber nebo nahraj víc fotek najednou. První fotka je obálka alba."
+        options:
+          media: galerie
+          multiple: true
+          unique: true
 
   # ------------------------------------------------------------------
   - name: klub
