@@ -30,7 +30,7 @@ Na konci práce řekni „aktualizuj poznámky“ a Claude sem zapíše, co se u
 
 ## Pravidla a rozhodnutí
 
-- Klub se na webu jmenuje **Skala** (bez čárky). Reporty se titulují „Skala – Soupeř 2:1“, naše góly první. V tabulce zůstává oficiální název Malá Skála, podle něj se zvýrazní náš řádek.
+- Klub se na webu jmenuje **Skala** (bez čárky). Maloskaláci říkají „na Skale“, ne „ve Skale“. Reporty se titulují „Skala – Soupeř 2:1“, naše góly první. V tabulce zůstává oficiální název Malá Skála, podle něj se zvýrazní náš řádek.
 - Trenéři áčka: Petr Srbek a Heřman Kubín, na webu oba.
 - Klub má jen muže A a B, žádnou mládež.
 - Vzhled: jednostránkový tmavý web, inspirace Hereford FC. Převzatá je grafika a rozložení, ne obsah.
