@@ -402,3 +402,36 @@ if (document.getElementById("tabulka-radky")) {
     vykresliUvod(nadchazejici, vysledky);
     vykresliZapasyKClanku(nadchazejici);
 }
+
+
+// ---------------------------------------------------------------------
+//  PROFIL HRÁČE (okno po kliknutí na kartu v soupisce)
+//  Profil každého hráče je na stránce schovaný v <template id="profil-…">.
+//  Skript ho zkopíruje do okna a okno otevře. Esc okno zavře sám prohlížeč.
+// ---------------------------------------------------------------------
+function otevriHrace(id) {
+    var okno = document.getElementById("okno-hrac");
+    var sablona = document.getElementById("profil-" + id);
+    if (!okno || !sablona) {
+        return;
+    }
+    var obsah = document.getElementById("okno-hrac-obsah");
+    obsah.innerHTML = "";
+    obsah.appendChild(sablona.content.cloneNode(true));
+    okno.showModal();
+    okno.scrollTop = 0;
+}
+
+function zavriHrace() {
+    document.getElementById("okno-hrac").close();
+}
+
+// kliknutí do tmavého pozadí vedle okna okno zavře
+var oknoHrac = document.getElementById("okno-hrac");
+if (oknoHrac) {
+    oknoHrac.addEventListener("click", function (udalost) {
+        if (udalost.target === oknoHrac) {
+            oknoHrac.close();
+        }
+    });
+}

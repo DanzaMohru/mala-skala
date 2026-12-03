@@ -16,6 +16,12 @@ markdown: kramdown
 kramdown:
   input: GFM
 
+# hráči: jeden soubor = jeden hráč (složka _hraci, v administraci Hráči).
+# Vlastní stránky nemají, profil se otevírá v okně na hlavní stránce.
+collections:
+  hraci:
+    output: false
+
 # všechny články používají šablonu _layouts/clanek.html
 defaults:
   - scope:

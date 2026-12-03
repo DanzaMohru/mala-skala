@@ -17,6 +17,12 @@ media:
     output: /znaky
     categories: [image]
     rename: safe
+  - name: fotky-hracu
+    label: Fotky hráčů
+    input: fotky-hracu
+    output: /fotky-hracu
+    categories: [image]
+    rename: safe
   - name: partneri
     label: Loga partnerů
     input: partneri
@@ -233,12 +239,100 @@ content:
             description: "Posledních pět zápasů, nejnovější vlevo: V výhra, R remíza, P prohra. Např. VVRPV"
 
   # ------------------------------------------------------------------
-  - name: soupiska
-    label: Soupiska a statistiky
+  - name: hraci
+    label: Hráči
+    type: collection
+    path: _hraci
+    filename: "{primary}.md"
+    description: "Každý hráč má vlastní položku. Nového přidáš tlačítkem pro přidání, odcházejícího smažeš. Na webu se hráči seřadí podle postu a čísla dresu a po kliknutí se otevře jejich profil."
+    view:
+      fields: [jmeno, cislo, post]
+      primary: jmeno
+      sort: [jmeno, cislo]
+      default:
+        sort: jmeno
+        order: asc
+    fields:
+      - name: jmeno
+        label: Jméno a příjmení
+        type: string
+        required: true
+      - name: cislo
+        label: Číslo dresu
+        type: number
+        description: "Nepovinné. Bez čísla se hráč ukáže na konci své skupiny."
+      - name: post
+        label: Post
+        type: select
+        required: true
+        description: "Podle postu se hráč zařadí do skupiny v soupisce."
+        options:
+          values:
+            - { value: brankar, label: Brankář }
+            - { value: obrance, label: Obránce }
+            - { value: zaloznik, label: Záložník }
+            - { value: utocnik, label: Útočník }
+      - name: foto
+        label: Fotka
+        type: image
+        options:
+          media: fotky-hracu
+        description: "Nepovinné. Na výšku (třeba 3:4), hráč uprostřed. Bez fotky se v profilu ukáže číslo dresu."
+      - name: pozice
+        label: Kde hraje
+        type: string
+        description: "Vlastními slovy, např. Levý bek nebo Střední záložník, stoper."
+      - name: rocnik
+        label: Ročník narození
+        type: number
+      - name: noha
+        label: Silnější noha
+        type: select
+        options:
+          values:
+            - { value: prava, label: Pravá }
+            - { value: leva, label: Levá }
+            - { value: obe, label: Obě }
+      - name: odkud
+        label: Odkud je
+        type: string
+      - name: od_roku
+        label: Ve Skale od
+        type: string
+        description: "Rok, od kdy hraje za Skalu."
+      - name: odchovanec
+        label: Odchovanec Skaly
+        type: boolean
+      - name: predchozi_kluby
+        label: Předchozí kluby
+        type: string
+        description: "Oddělené čárkou, bez zkratek FK, TJ apod."
+      - name: prezdivka
+        label: Přezdívka v kabině
+        type: string
+      - name: povolani
+        label: Čím se živí
+        type: string
+      - name: vzor
+        label: Oblíbený klub nebo hráčský vzor
+        type: string
+      - name: zapas
+        label: Nejpamátnější zápas nebo gól za Skalu
+        type: text
+      - name: ritual
+        label: Rituál nebo pověra před zápasem
+        type: text
+      - name: proc_skala
+        label: Proč hraje za Skalu
+        type: text
+
+  # ------------------------------------------------------------------
+  - name: statistiky
+    label: Statistiky hráčů
     type: file
-    path: _data/soupiska.json
+    path: _data/statistiky.json
     format: json
-    description: "Hráči A-týmu. Na webu se seřadí do skupin podle postu."
+    description: "Čísla hráčů A-týmu v sezoně. Po zápase přepiš čísla a jednou ulož. Nového hráče nejdřív přidej v sekci Hráči, pak ho tu vyber. Hráč bez řádku má na webu nuly. Když hráče v sekci Hráči přejmenuješ, vyber ho tu znovu."
     fields:
       - name: hraci
         label: Hráči
@@ -246,25 +340,17 @@ content:
         list:
           collapsible:
             collapsed: true
-            summary: "{jmeno}"
+            summary: "{hrac}"
         fields:
-          - name: jmeno
-            label: Jméno
-            type: string
-            required: true
-          - name: cislo
-            label: Číslo dresu
-            type: number
-          - name: post
-            label: Post
-            type: select
+          - name: hrac
+            label: Hráč
+            type: reference
             required: true
             options:
-              values:
-                - { value: brankar, label: Brankář }
-                - { value: obrance, label: Obránce }
-                - { value: zaloznik, label: Záložník }
-                - { value: utocnik, label: Útočník }
+              collection: hraci
+              search: "jmeno"
+              value: "{primary}"
+              label: "{primary}"
           - name: zapasy
             label: Zápasy
             type: number

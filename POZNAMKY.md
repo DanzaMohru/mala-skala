@@ -2,7 +2,7 @@
 
 Stav projektu pro navázání v novém vlákně s Claudem. README.md popisuje, jak se web používá. Tenhle soubor říká, kde jsme skončili a co je v plánu. Na web se nepublikuje (je v `exclude` v `_config.yml`).
 
-Naposledy aktualizováno: 28. 11. 2026
+Naposledy aktualizováno: 3. 12. 2026
 
 ## Jak s Claudem začít nové vlákno
 
@@ -17,12 +17,15 @@ Na konci práce řekni „aktualizuj poznámky“ a Claude sem zapíše, co se u
 - Samostatné stránky článků a reportů (`/clanky/nazev-clanku/`) s infoboxem, sestavami a znaky klubů.
 - Administrace **Pages CMS** (app.pagescms.org): články a reporty, zápasy, tabulka 7. ligy, soupiska se statistikami, klub a kontakty, partneři. Formuláře nastavuje `.pages.yml`.
 - Zápasy jsou v jednom seznamu, web je sám dělí na program a výsledky podle toho, jestli jsou vyplněné góly. Rozpis je zadaný až do jara 2027.
-- Na webu jsou čtyři články (reporty Lučany, Harrachov, Hodkovice a zimní MOL Cup) a soupiska s 26 hráči.
+- Na webu jsou čtyři články (reporty Lučany, Harrachov, Hodkovice a zimní MOL Cup).
+- **Hráči** (od 3. 12. 2026): složka `_hraci/`, jeden soubor na hráče, v administraci sekce Hráči (přidat, upravit, smazat). 31 hráčů: 26 z původní soupisky a 5 z dotazníku navíc (Hrstka, Mašek, Novák, Porš, Salaba). Odpovědi z dotazníku (Google Formulář, listopad 2026) jsou přenesené a lehce učesané (překlepy, bez zkratek FK/TJ). Dotazník nevyplnili Konečný, Pařík a Hapiak.
+- **Profil hráče v okně**: kliknutí na kartu v soupisce otevře okno s místem pro fotku (zatím číslo dresu), statistikami, údaji a odpověďmi. Obsah je v `<template>` za každou kartou v `index.html`, otevírá ho `otevriHrace()` ve `skript.js`.
+- **Statistiky hráčů** jsou v `_data/statistiky.json` (dřív `soupiska.json`), každý řádek odkazuje na hráče jménem (pole typu reference v Pages CMS).
 - Písma jsou uložená přímo u webu, nestahují se od Googlu.
 
 ## Rozpracované a v plánu
 
-- **Fotky hráčů na kartách soupisky.** Po media day týmu, aby měl každý hráč fotku. V soupisce zatím chybí pole pro fotku, bude potřeba ho přidat do `_data/soupiska.json`, `.pages.yml` a šablony.
+- **Fotky hráčů.** Pole Fotka v Hráčích je hotové (složka médií Fotky hráčů, `fotky-hracu/`). Po media day stačí fotky nahrát a přiřadit hráčům, ideálně na výšku 3:4.
 - **Předání webu někomu z klubu**, kdo bude psát reporty a nahrávat fotky. Proto mají být úpravy co nejjednodušší a všechno běžné se má dát udělat přes formuláře v administraci.
 
 ## Pravidla a rozhodnutí

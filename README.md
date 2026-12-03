@@ -11,7 +11,8 @@ Správce obsahu se přihlásí na **app.pagescms.org** (odkazem z pozvánky v e-
 - **Články a reporty**: nový článek přes tlačítko pro přidání. U reportu vyplň i část **Zápas**. Výsledek a znaky se pak ukážou samy.
 - **Zápasy (program a výsledky)**: všechny zápasy áčka v jednom seznamu. Po zápase stačí otevřít zápas a doplnit góly, web ho sám přesune z programu do výsledků. Pořadí v seznamu nevadí.
 - **Tabulka 7. ligy**: pořadí a čísla podle fotbal.cz.
-- **Soupiska a statistiky**: hráči a jejich čísla.
+- **Hráči**: každý hráč má vlastní položku (jméno, číslo, post, fotka a odpovědi z dotazníku). Nového hráče přidáš tlačítkem pro přidání, odcházejícího smažeš. Na webu se po kliknutí na kartu hráče otevře jeho profil. Fotku nahraj do Fotek hráčů, ideálně na výšku.
+- **Statistiky hráčů**: zápasy, minuty, góly a karty v jednom seznamu, hráč se vybírá ze složky Hráči. Nového hráče nejdřív přidej v Hráčích, pak ho tu vyber. Když hráče přejmenuješ, vyber ho tu znovu.
 - **Klub a kontakty**: realizační tým, telefony a e-maily, odkazy, vstupné, údaje o areálu pro diváky (cesta vlakem a autobusem, klubovna…) a blok minigolfu. Vstupné a čas otevření klubovny se ukazují i pod kartou příštího domácího zápasu.
 - **Partneři a sponzoři**: loga v pruhu nad patičkou na každé stránce. Nové logo nahraj v Médiích do Loga partnerů, u světlého loga zaškrtni Tmavé pozadí.
 
@@ -20,7 +21,7 @@ Po uložení se web sám přestaví a změna je vidět asi do dvou minut.
 ### Týdenní postup po zápase
 1. V **Zápasech** otevři odehraný zápas a doplň naše góly a góly soupeře.
 2. V **Tabulce** přepiš čísla podle fotbal.cz a seřaď kluby.
-3. Ve **Soupisce** připiš zápasy, minuty, góly a karty.
+3. Ve **Statistikách hráčů** připiš zápasy, minuty, góly a karty a jednou ulož.
 4. Napiš **report** v Článcích a reportech.
 
 ## Struktura (pro správce webu)
@@ -31,9 +32,11 @@ Po uložení se web sám přestaví a změna je vidět asi do dvou minut.
 | `_layouts/` | šablona stránky a šablona článku |
 | `_includes/` | menší kousky šablon (karta článku, infobox…) |
 | `_posts/` | články, jeden soubor = jeden článek |
-| `_data/` | tabulka, zápasy, soupiska, klub, partneři (JSON) |
+| `_hraci/` | hráči, jeden soubor = jeden hráč (profil a odpovědi z dotazníku) |
+| `_data/` | tabulka, zápasy, statistiky hráčů, klub, partneři (JSON) |
 | `assets/` | styly (`styl.css`), skript (`skript.js`) a písma (`fonts/`, uložená u webu, nestahují se od Googlu) |
 | `fotky/` | fotky nahrané v administraci |
+| `fotky-hracu/` | fotky hráčů do profilů |
 | `znaky/` | znaky klubů |
 | `partneri/` | loga partnerů a sponzorů |
 | `.pages.yml` | nastavení formulářů v administraci |

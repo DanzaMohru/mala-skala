@@ -128,42 +128,101 @@ layout: zaklad
         </div>
     </section>
 
-    <!-- SOUPISKA: skládá se z dat v administraci (Soupiska) -->
+    <!-- SOUPISKA: hráči ze složky Hráči, čísla ze Statistik hráčů (obojí v administraci).
+         Po kliknutí na kartu se otevře profil hráče v okně. Obsah profilu je
+         schovaný v <template id="profil-…"> hned za kartou, skript ho jen zkopíruje do okna. -->
     <section id="tym" class="sekce">
         <div class="obsah">
             <p class="nadtitulek">{{ klub.popis_soupisky }}</p>
             <h2>Soupiska <span class="cervena">A-týmu</span></h2>
 {%- assign skupiny = "brankar:Brankáři:Brankář,obrance:Obránci:Obránce,zaloznik:Záložníci:Záložník,utocnik:Útočníci:Útočník" | split: "," %}
+{%- assign nohy = "prava:Pravá,leva:Levá,obe:Obě" | split: "," %}
 {%- for skupina in skupiny %}
 {%- assign s = skupina | split: ":" %}
-{%- assign hraci = site.data.soupiska.hraci | where: "post", s[0] %}
+{%- assign hraci = site.hraci | where: "post", s[0] | sort: "cislo", "last" %}
 {%- if hraci.size > 0 %}
 
             <h3 class="skupina">{{ s[1] }}</h3>
             <div class="mrizka">
 {%- for h in hraci %}
-{%- assign zlute = h.zlute | default: 0 | plus: 0 %}
-{%- assign cervene = h.cervene | default: 0 | plus: 0 %}
+{%- assign st = site.data.statistiky.hraci | where: "hrac", h.jmeno | first %}
+{%- assign zlute = st.zlute | default: 0 | plus: 0 %}
+{%- assign cervene = st.cervene | default: 0 | plus: 0 %}
                 <div class="hrac">
                     <div class="hrac-hlava">{% if h.cislo %}<span class="dres">{{ h.cislo }}</span>{% endif %}<span class="post">{{ s[2] }}</span></div>
-                    <p class="jmeno">{{ h.jmeno }}</p>
+                    <p class="jmeno"><button type="button" class="hrac-otevrit" onclick="otevriHrace('{{ h.slug }}')" aria-haspopup="dialog">{{ h.jmeno }}</button></p>
                     <div class="hrac-cisla">
-                        <div><strong>{{ h.zapasy | default: 0 }}</strong><span>zápasy</span></div>
-                        <div><strong>{% include tisice.html cislo=h.minuty %}</strong><span>minuty</span></div>
+                        <div><strong>{{ st.zapasy | default: 0 }}</strong><span>zápasy</span></div>
+                        <div><strong>{% include tisice.html cislo=st.minuty %}</strong><span>minuty</span></div>
 {%- if s[0] == "brankar" %}
-                        <div><strong>{{ h.cista_konta | default: 0 }}</strong><span>čistá konta</span></div>
+                        <div><strong>{{ st.cista_konta | default: 0 }}</strong><span>čistá konta</span></div>
 {%- else %}
-                        <div><strong>{{ h.goly | default: 0 }}</strong><span>góly</span></div>
+                        <div><strong>{{ st.goly | default: 0 }}</strong><span>góly</span></div>
 {%- endif %}
+                        <span class="hrac-vice" aria-hidden="true">›</span>
                     </div>
 {%- if zlute > 0 or cervene > 0 %}
                     <p class="karty">{% if zlute > 0 %}<span class="zluta"></span>{{ zlute }}{% if cervene > 0 %} {{ "" }}{% endif %}{% endif %}{% if cervene > 0 %}<span class="cervena-karta"></span>{{ cervene }}{% endif %}</p>
 {%- endif %}
                 </div>
+                <template id="profil-{{ h.slug }}">
+                    <div class="profil">
+                        <div class="profil-foto">
+{%- if h.foto and h.foto != "" %}
+                            <img src="{{ h.foto | relative_url }}" alt="{{ h.jmeno | escape }}, {{ s[2] | downcase }} Skaly">
+{%- else %}
+                            <div class="profil-bez-fotky">{% if h.cislo %}<span>{{ h.cislo }}</span>{% else %}<img src="{{ '/logo.png' | relative_url }}" alt="">{% endif %}<small>Fotka přibude</small></div>
+{%- endif %}
+                        </div>
+                        <div class="profil-text">
+                            <div class="profil-hlava">{% if h.cislo %}<span class="dres">{{ h.cislo }}</span>{% endif %}<span class="post">{{ s[2] }}</span>{% if h.odchovanec %}<span class="post odchovanec">Odchovanec</span>{% endif %}</div>
+                            <h3>{{ h.jmeno }}</h3>
+{%- if h.prezdivka and h.prezdivka != "" %}
+                            <p class="profil-prezdivka">V kabině: <strong>{{ h.prezdivka | escape }}</strong></p>
+{%- endif %}
+                            <div class="hrac-cisla profil-cisla">
+                                <div><strong>{{ st.zapasy | default: 0 }}</strong><span>zápasy</span></div>
+                                <div><strong>{% include tisice.html cislo=st.minuty %}</strong><span>minuty</span></div>
+{%- if s[0] == "brankar" %}
+                                <div><strong>{{ st.cista_konta | default: 0 }}</strong><span>čistá konta</span></div>
+{%- else %}
+                                <div><strong>{{ st.goly | default: 0 }}</strong><span>góly</span></div>
+{%- endif %}
+                                <div><strong>{{ zlute }}</strong><span>žluté</span></div>
+                                <div><strong>{{ cervene }}</strong><span>červené</span></div>
+                            </div>
+                            <dl class="profil-udaje">
+{%- if h.pozice and h.pozice != "" %}<div class="siroky"><dt>Kde hraje</dt><dd>{{ h.pozice | escape }}</dd></div>{% endif %}
+{%- if h.rocnik %}<div><dt>Ročník</dt><dd>{{ h.rocnik }}</dd></div>{% endif %}
+{%- if h.noha and h.noha != "" %}{% for n in nohy %}{% assign nn = n | split: ":" %}{% if nn[0] == h.noha %}<div><dt>Silnější noha</dt><dd>{{ nn[1] }}</dd></div>{% endif %}{% endfor %}{% endif %}
+{%- if h.odkud and h.odkud != "" %}<div><dt>Odkud</dt><dd>{{ h.odkud | escape }}</dd></div>{% endif %}
+{%- if h.od_roku and h.od_roku != "" %}<div><dt>Ve Skale od</dt><dd>{{ h.od_roku | escape }}</dd></div>{% endif %}
+{%- if h.povolani and h.povolani != "" %}<div class="siroky"><dt>Čím se živí</dt><dd>{{ h.povolani | escape }}</dd></div>{% endif %}
+{%- if h.predchozi_kluby and h.predchozi_kluby != "" %}<div class="siroky"><dt>Předchozí kluby</dt><dd>{{ h.predchozi_kluby | escape }}</dd></div>{% endif %}
+                            </dl>
+                        </div>
+                    </div>
+{%- if h.vzor or h.zapas or h.ritual or h.proc_skala %}
+                    <div class="profil-otazky">
+{%- if h.vzor and h.vzor != "" %}<div><h4>Oblíbený klub nebo vzor</h4><p>{{ h.vzor | escape }}</p></div>{% endif %}
+{%- if h.proc_skala and h.proc_skala != "" %}<div><h4>Proč hraje za Skalu</h4><p>{{ h.proc_skala | escape }}</p></div>{% endif %}
+{%- if h.ritual and h.ritual != "" %}<div><h4>Rituál před zápasem</h4><p>{{ h.ritual | escape }}</p></div>{% endif %}
+{%- if h.zapas and h.zapas != "" %}<div class="siroky"><h4>Nejpamátnější zápas nebo gól</h4><p>{{ h.zapas | escape }}</p></div>{% endif %}
+                    </div>
+{%- endif %}
+                </template>
 {%- endfor %}
             </div>
 {%- endif %}
 {%- endfor %}
+
+            <!-- okno s profilem hráče (zavírá se křížkem, klávesou Esc nebo kliknutím vedle) -->
+            <dialog id="okno-hrac" class="okno okno-hrac" aria-label="Profil hráče">
+                <div class="okno-obsah">
+                    <button type="button" class="zavrit" onclick="zavriHrace()" aria-label="Zavřít">✕</button>
+                    <div id="okno-hrac-obsah"></div>
+                </div>
+            </dialog>
 
             <!-- REALIZAČNÍ TÝM -->
             <div class="realizak">
