@@ -1,6 +1,7 @@
 ---
 title: Historie klubu
 nadtitulek: Od hřiště na ostrově po 7. ligu
+foto: /fotky/historie-tym-1995.jpg
 perex: Fotbal se na Malé Skále hrál už před válkou, pak na půl století zmizel a v roce 1995 se vrátil. Tohle je příběh Skaly od malého hřiště na ostrově na Jizeře až po 7. ligu.
 ---
 
@@ -26,9 +27,19 @@ Po válce maloskalský fotbal zanikl a na Malé Skále se půl století nehrálo
 
 Nový oddíl založili v roce 1995 Petr Šafář, Petr Volek a Petr Mikez, zpočátku pod hlavičkou Sokola Malá Skála. O rok později se osamostatnil a přijal název SK Malá Skála. Tým se přihlásil do III. třídy okresu Jablonec a pod vedením trenéra Mirka Pačese chtěl navázat na zaniklou slávu maloskalské kopané. V kádru nováčka hrál i jeho bratr František Pačes. Oba jsou synové válečného ligového hráče Františka Pačese.
 
+<figure class="clanek-foto">
+<img src="/fotky/historie-tym-1995.jpg" alt="Týmová fotka fotbalistů SK Malá Skála v modrých dresech z roku 1995" loading="lazy">
+<figcaption>Fotbalisté Malé Skály v roce 1995, v prvním roce obnoveného fotbalu.</figcaption>
+</figure>
+
 Vlastní hřiště Skala zpočátku neměla. Domácí zápasy hrála postupně v Zásadě (1995), Jenišovicích (1996), na škváře v Maršovicích (1997) a nakonec v Železném Brodě.
 
 Zázemí vznikalo svépomocí. Kolem let 1996 a 1997 usadil jeřáb do areálu budoucího hřiště vysloužilý železniční vagon, ze kterého vznikly kabiny. Na fotkách z jeho převozu jsou Petr Volek a Evžen Pilař.
+
+<figure class="clanek-foto">
+<img src="/fotky/historie-prevoz-vagonu.jpg" alt="Jeřáb a nákladní auto u železničního vagonu na zasněženém pozemku budoucího hřiště na Malé Skále" loading="lazy">
+<figcaption>Převoz železničního vagonu, ze kterého vznikly kabiny.</figcaption>
+</figure>
 
 ## V srpnu 1998 přijela pokřtít nové hřiště Slavie
 

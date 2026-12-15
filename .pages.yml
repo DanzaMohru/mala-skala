@@ -559,6 +559,12 @@ content:
         label: Perex
         type: text
         description: "Krátký tučný úvod. Ukáže se i při sdílení odkazu na Facebooku."
+      - name: foto
+        label: Fotka pro sdílení
+        type: image
+        options:
+          media: fotky
+        description: "Nepovinné. Ukáže se v náhledu, když někdo odkaz na Historii sdílí na Facebooku nebo WhatsAppu."
       - name: body
         label: Text
         type: rich-text
