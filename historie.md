@@ -63,4 +63,9 @@ Při Benátské noci se na Malé Skále hrávaly zápasy fotbalistů proti rocke
 
 A-tým dnes hraje 7. ligu VÝCHOD, B-tým 8. ligu, nejnižší soutěž na Jablonecku. Od sezony 2027/28 chce klub znovu založit mládežnický tým a začít přípravkou.
 
+<figure class="clanek-foto">
+<img src="/fotky/tym-hodkovice-2026.jpg" alt="Fotbalisté Skaly v červených soupravách před brankou před zápasem v Hodkovicích" loading="lazy">
+<figcaption>Skala před zápasem 7. ligy v Hodkovicích 7. listopadu 2026.</figcaption>
+</figure>
+
 Historii skládáme dohromady ze vzpomínek pamětníka Ladislava Vrbase, dobových novinových výstřižků a vzpomínek lidí z klubu. Máte doma staré fotky nebo výstřižky, nebo víte něco, co tu chybí? Ozvěte se nám přes [kontakty klubu](/#kontakt).

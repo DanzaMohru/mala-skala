@@ -14,7 +14,7 @@ Správce obsahu se přihlásí na **app.pagescms.org** (odkazem z pozvánky v e-
 - **Hráči**: každý hráč má vlastní položku (jméno, číslo, post, fotka a odpovědi z dotazníku). Nového hráče přidáš tlačítkem pro přidání, odcházejícího smažeš. Na webu se po kliknutí na kartu hráče otevře jeho profil. Fotku nahraj do Fotek hráčů, ideálně na výšku.
 - **Statistiky hráčů**: zápasy, minuty, góly a karty v jednom seznamu, hráč se vybírá ze složky Hráči. Nového hráče nejdřív přidej v Hráčích, pak ho tu vyber. Když hráče přejmenuješ, vyber ho tu znovu.
 - **Fotogalerie**: jedno album = jedna položka (zápas, akce). Vyplň název a datum a vyber nebo nahraj fotky, klidně víc najednou. První fotka je obálka alba. Fotky před nahráním zmenši na delší stranu kolem 2000 px, jinak se galerie načítá pomalu. Sekce i odkaz v menu se ukážou, jakmile existuje aspoň jedno album.
-- **Klub a kontakty**: realizační tým, telefony a e-maily, odkazy, vstupné, údaje o areálu pro diváky (cesta vlakem a autobusem, klubovna…) a blok minigolfu. Vstupné a čas otevření klubovny se ukazují i pod kartou příštího domácího zápasu.
+- **Klub a kontakty**: týmová fotka nad soupiskou, realizační tým, telefony a e-maily, odkazy, vstupné, údaje o areálu pro diváky (cesta vlakem a autobusem, klubovna…) a blok minigolfu. Vstupné a čas otevření klubovny se ukazují i pod kartou příštího domácího zápasu.
 - **Partneři a sponzoři**: loga v pruhu nad patičkou na každé stránce. Nové logo nahraj v Médiích do Loga partnerů, u světlého loga zaškrtni Tmavé pozadí.
 - **Historie klubu**: text stránky skmalaskala.cz/historie/ (odkaz Historie v menu). Mezititulky přes tlačítko nadpisu, staré fotky jde vložit přímo do textu.
 

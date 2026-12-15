@@ -439,6 +439,16 @@ content:
       - name: popis_soupisky
         label: Popisek nad soupiskou
         type: string
+      - name: tymova_fotka
+        label: Týmová fotka nad soupiskou
+        type: image
+        options:
+          media: fotky
+        description: "Nepovinné. Fotka na šířku, na počítači se nahoře a dole může kousek oříznout. Když je prázdná, nad soupiskou nic není."
+      - name: tymova_fotka_popis
+        label: Popisek týmové fotky
+        type: string
+        description: "Např. Skala před zápasem v Hodkovicích 7. listopadu 2026"
       - name: odkaz_tabulka
         label: Odkaz na tabulku na fotbal.cz
         type: string

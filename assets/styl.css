@@ -454,6 +454,28 @@ td {
 }
 
 /* SOUPISKA */
+/* týmová fotka nad soupiskou: na počítači širší výřez, na mobilu celá */
+.tymova-fotka {
+    margin: 24px 0 0;
+}
+.tymova-fotka img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: center 60%;
+    border-radius: 14px;
+}
+.tymova-fotka figcaption {
+    margin-top: 8px;
+    color: #a0a4ab;
+    font-size: 13px;
+}
+@media (max-width: 600px) {
+    .tymova-fotka img {
+        aspect-ratio: auto;
+    }
+}
 .skupina {
     color: #a0a4ab;
     margin: 40px 0 16px 0;

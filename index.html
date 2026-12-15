@@ -135,6 +135,15 @@ layout: zaklad
         <div class="obsah">
             <p class="nadtitulek">{{ klub.popis_soupisky }}</p>
             <h2>Soupiska <span class="cervena">A-týmu</span></h2>
+{%- if klub.tymova_fotka and klub.tymova_fotka != "" %}
+            <!-- TÝMOVÁ FOTKA: mění se v administraci (Klub a kontakty) -->
+            <figure class="tymova-fotka">
+                <img src="{{ klub.tymova_fotka | relative_url }}" alt="{{ klub.tymova_fotka_popis | default: 'Týmová fotka SK Malá Skála' | escape }}" loading="lazy">
+{%- if klub.tymova_fotka_popis and klub.tymova_fotka_popis != "" %}
+                <figcaption>{{ klub.tymova_fotka_popis }}</figcaption>
+{%- endif %}
+            </figure>
+{%- endif %}
 {%- assign skupiny = "brankar:Brankáři:Brankář,obrance:Obránci:Obránce,zaloznik:Záložníci:Záložník,utocnik:Útočníci:Útočník" | split: "," %}
 {%- assign nohy = "prava:Pravá,leva:Levá,obe:Obě" | split: "," %}
 {%- for skupina in skupiny %}
