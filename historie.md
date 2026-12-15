@@ -45,7 +45,7 @@ Zázemí vznikalo svépomocí. Kolem let 1996 a 1997 usadil jeřáb do areálu b
 
 Nové travnaté hřiště postavili místní nadšenci. Slavnostně se otevřelo v sobotu 8. srpna 1998 exhibicí proti internacionálům Slavie Praha. Přišlo kolem 500 diváků a Slavie vyhrála 9:4. Za Skalu skóroval jednou Cvrček a třikrát Ludvar. Ludvar pak vstřelil i první mistrovský gól na novém trávníku a Skala porazila Maršovice 2:1. Od roku 1999 má klub hřiště na základě smlouvy s obcí.
 
-Jeden ze zakladatelů klubu, Petr Šafář, se otevření hřiště nedožil. Tragicky zahynul 30. května 1997 a stadion pak nesl jeho jméno. Jako Stadion Petra Šafáře se slavnostně otevřel zápasem proti Internacionálům ČR, který Skala prohrála 2:6.
+Jeden ze zakladatelů klubu, Petr Šafář, se otevření hřiště nedožil. Tragicky zahynul 30. května 1997 a hřiště pak dostalo jeho jméno. Jako Stadion Petra Šafáře se slavnostně otevřelo zápasem proti Internacionálům ČR, který Skala prohrála 2:6. Tak se mu říkalo až do roku 2003, kdy náhle zemřel další ze zakladatelů, Petr Mikez. Od té doby se mu říká jen fotbalové hřiště.
 
 ## Ve II. třídě byla Skala dvakrát druhá, pak ji vyhrála
 
