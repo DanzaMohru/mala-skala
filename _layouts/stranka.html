@@ -1,0 +1,23 @@
+---
+layout: zaklad
+---
+{%- comment -%}
+  Obyčejná textová stránka, třeba Historie klubu.
+  Text se píše v administraci, vzhled je stejný jako u článku.
+{%- endcomment -%}
+    <section class="sekce clanek-stranka">
+        <div class="obsah obsah-clanek">
+            <a class="zpet" href="{{ '/' | relative_url }}">← Zpět na hlavní stránku</a>
+{%- if page.nadtitulek and page.nadtitulek != "" %}
+            <p class="nadtitulek">{{ page.nadtitulek }}</p>
+{%- endif %}
+            <h1 class="clanek-titulek">{{ page.title }}</h1>
+
+            <div class="report">
+{%- if page.perex and page.perex != "" %}
+                <p class="uvod">{{ page.perex }}</p>
+{%- endif %}
+{{ content }}
+            </div>
+        </div>
+    </section>

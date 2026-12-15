@@ -2,7 +2,7 @@
 
 Stav projektu pro navázání v novém vlákně s Claudem. README.md popisuje, jak se web používá. Tenhle soubor říká, kde jsme skončili a co je v plánu. Na web se nepublikuje (je v `exclude` v `_config.yml`).
 
-Naposledy aktualizováno: 3. 12. 2026
+Naposledy aktualizováno: 15. 12. 2026
 
 ## Jak s Claudem začít nové vlákno
 
@@ -23,6 +23,7 @@ Na konci práce řekni „aktualizuj poznámky“ a Claude sem zapíše, co se u
 - **Fotogalerie** (od 3. 12. 2026): sekce `#fotogalerie` mezi Týmem a Areálem a odkaz v menu (ukážou se, jen když existuje album). Alba jsou v `_galerie/`, fotky v `galerie/`, v administraci sekce Fotogalerie (pole obrázků s výběrem více fotek). Album se otevře v okně, fotka se zvětší, šipky a klávesy ← → přepínají. Ukázkové album Podzim 2026 je ze tří fotek z `fotky/`.
 - **Statistiky hráčů** jsou v `_data/statistiky.json` (dřív `soupiska.json`), každý řádek odkazuje na hráče jménem (pole typu reference v Pages CMS).
 - Písma jsou uložená přímo u webu, nestahují se od Googlu.
+- **Historie klubu** (od 15. 12. 2026): stránka `/historie/` z `historie.md` (šablona `_layouts/stranka.html`), odkaz Historie v menu, v administraci sekce Historie klubu. Text vychází ze vzpomínek Ladislava Vrbase, výstřižků a odpovědí Kuby Mikeze. Údaje, které Kuba ještě nepotvrdil, na webu nejsou (sezona prvního místa ve III. třídě, rok návratu do 7. ligy, roky B-týmu na Semilsku, rok pojmenování Stadionu Petra Šafáře).
 
 ## Rozpracované a v plánu
 

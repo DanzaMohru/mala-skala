@@ -541,6 +541,32 @@ content:
             description: "Nepovinné."
 
   # ------------------------------------------------------------------
+  - name: historie
+    label: Historie klubu
+    type: file
+    path: historie.md
+    description: "Stránka Historie (skmalaskala.cz/historie/). Mezititulky dělej přes tlačítko nadpisu."
+    fields:
+      - name: title
+        label: Titulek stránky
+        type: string
+        required: true
+      - name: nadtitulek
+        label: Nadtitulek
+        type: string
+        description: "Nepovinné. Krátký červený řádek nad titulkem."
+      - name: perex
+        label: Perex
+        type: text
+        description: "Krátký tučný úvod. Ukáže se i při sdílení odkazu na Facebooku."
+      - name: body
+        label: Text
+        type: rich-text
+        options:
+          media: fotky
+        description: "Fotky ze starých časů jde vložit přímo do textu."
+
+  # ------------------------------------------------------------------
   - name: partneri
     label: Partneři a sponzoři
     type: file

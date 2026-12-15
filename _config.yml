@@ -32,6 +32,12 @@ defaults:
       type: posts
     values:
       layout: clanek
+  # stránka Historie klubu (text se upravuje v administraci)
+  - scope:
+      path: "historie.md"
+    values:
+      layout: stranka
+      permalink: /historie/
 
 # soubory, které na web nepatří
 exclude:
